@@ -13,9 +13,10 @@ interface OtpModalProps {
   onClose: () => void;
   role: UserRole;
   onLoginSuccess: (user: UserProfile) => void;
+  theme?: 'light' | 'dark';
 }
 
-export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpModalProps) {
+export default function OtpModal({ isOpen, onClose, role, onLoginSuccess, theme = 'light' }: OtpModalProps) {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [step, setStep] = useState<'PHONE' | 'OTP'>('PHONE');
   const [otp, setOtp] = useState<string[]>(Array(6).fill(''));
@@ -243,17 +244,21 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
 
       {/* Modal Card */}
       <div 
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl transition-all md:p-8 text-slate-900"
+        className={`relative w-full max-w-md overflow-hidden rounded-2xl border p-6 shadow-2xl transition-all md:p-8 ${
+          theme === 'dark' ? 'border-zinc-800 bg-zinc-900 text-zinc-100' : 'border-slate-200 bg-white text-slate-900'
+        }`}
         id="otp-modal-body"
       >
         {/* Soft shadow backgrounds */}
         <div className="absolute -top-24 -left-24 h-48 w-48 rounded-full bg-maroon-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 h-48 w-48 rounded-full bg-slate-50 blur-3xl pointer-events-none" />
+        <div className={`absolute -bottom-24 -right-24 h-48 w-48 rounded-full blur-3xl pointer-events-none ${theme === 'dark' ? 'bg-zinc-800/20' : 'bg-slate-50'}`} />
 
         {/* Close Button */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer"
+          className={`absolute top-4 right-4 rounded-full p-1.5 transition-colors cursor-pointer ${
+            theme === 'dark' ? 'text-zinc-400 hover:bg-zinc-805 hover:text-zinc-200' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+          }`}
           aria-label="Close dialog"
           id="close-otp-modal"
         >
@@ -262,11 +267,13 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
 
         {/* Header */}
         <div className="flex flex-col items-center text-center mt-2 mb-6" id="otp-modal-header">
-          <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 mb-4 shadow-inner">
+          <div className={`flex items-center justify-center w-12 h-12 rounded-xl border mb-4 shadow-inner ${
+            theme === 'dark' ? 'bg-zinc-800 border-zinc-700' : 'bg-slate-50 border-slate-200'
+          }`}>
             {roleMeta.icon}
           </div>
-          <h3 className="text-xl font-semibold text-slate-900 tracking-tight">{roleMeta.title}</h3>
-          <p className="text-[10px] text-gold-650 mt-1 uppercase tracking-widest font-mono font-bold font-semibold">OTP Portal Secure Gate</p>
+          <h3 className={`text-xl font-bold tracking-tight ${theme === 'dark' ? 'text-zinc-100' : 'text-slate-900'}`}>{roleMeta.title}</h3>
+          <p className="text-[10px] text-gold-650 mt-1 uppercase tracking-widest font-mono font-semibold font-bold">OTP Portal Secure Gate</p>
         </div>
 
         {error && (
@@ -280,14 +287,16 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
           /* --- PHASE 1: PHONE INPUT --- */
           <form onSubmit={handleSendOtp} className="space-y-5" id="phone-entry-form">
             <div>
-              <label htmlFor="mobile-input" className="block text-sm font-semibold text-slate-750 mb-2 font-sans">
+              <label htmlFor="mobile-input" className={`block text-sm font-semibold mb-2 font-sans ${theme === 'dark' ? 'text-zinc-300' : 'text-slate-750'}`}>
                 Enter your mobile number
               </label>
               
               <div className="relative rounded-lg shadow-sm">
-                <div className="absolute inset-y-0 left-0 flex items-center pr-1 pl-3 text-slate-400 font-mono border-r border-slate-200/80">
+                <div className={`absolute inset-y-0 left-0 flex items-center pr-1 pl-3 font-mono border-r ${
+                  theme === 'dark' ? 'text-zinc-500 border-zinc-700' : 'text-slate-400 border-slate-200/80'
+                }`}>
                   <Phone className="w-4 h-4 mr-2 text-maroon-700" />
-                  <span className="text-sm font-bold text-slate-600">+91</span>
+                  <span className={`text-sm font-bold ${theme === 'dark' ? 'text-zinc-400' : 'text-slate-600'}`}>+91</span>
                 </div>
                 <input
                   id="mobile-input"
@@ -296,24 +305,34 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
                   placeholder={roleMeta.placeholder}
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                  className="block w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-20 pr-4 text-slate-950 font-mono placeholder-slate-400 focus:border-maroon-700 focus:ring-1 focus:ring-maroon-700/30 outline-none transition-all text-base"
+                  className={`block w-full rounded-xl border py-3.5 pl-20 pr-4 font-mono placeholder-slate-450 focus:ring-1 outline-none transition-all text-base ${
+                    theme === 'dark' 
+                      ? 'bg-zinc-800 border-zinc-700 text-white focus:border-maroon-700 focus:ring-maroon-700/30' 
+                      : 'bg-slate-50 border-slate-200 text-slate-950 focus:border-maroon-700 focus:ring-maroon-700/30'
+                  }`}
                 />
               </div>
             </div>
 
             {/* Quick Demo Pre-fill helper badge */}
-            <div className="rounded-xl border border-gold-255 bg-gold-50/50 p-3.5 text-xs text-maroon-900" id="demo-badge-helper font-sans">
+            <div className={`rounded-xl border p-3.5 text-xs ${
+              theme === 'dark' 
+                ? 'border-zinc-700 bg-zinc-805/60 text-zinc-300' 
+                : 'border-gold-150 bg-gold-50/50 text-maroon-900'
+            }`} id="demo-badge-helper font-sans">
               <div className="flex items-start">
-                <Sparkles className="w-4 h-4 text-gold-600 mr-2 mt-0.5 flex-shrink-0 animate-pulse" />
+                <Sparkles className={`w-4 h-4 mr-2 mt-0.5 flex-shrink-0 animate-pulse ${theme === 'dark' ? 'text-gold-400' : 'text-gold-600'}`} />
                 <div className="space-y-1">
-                  <p className="font-bold text-maroon-950 text-[12px]">Pre-seeded Demo Account Detected</p>
-                  <p className="leading-relaxed text-slate-600 mt-0.5 font-medium">
+                  <p className={`font-bold text-[12px] ${theme === 'dark' ? 'text-zinc-100' : 'text-maroon-950'}`}>Pre-seeded Demo Account Detected</p>
+                  <p className={`leading-relaxed mt-0.5 font-medium ${theme === 'dark' ? 'text-zinc-400' : 'text-slate-600'}`}>
                     Click below to prefill simulation credentials for frictionless instant auth.
                   </p>
                   <button
                     type="button"
                     onClick={handlePreFillDemo}
-                    className="mt-1.5 inline-flex items-center font-bold text-maroon-700 hover:text-maroon-900 hover:underline transition-all cursor-pointer"
+                    className={`mt-1.5 inline-flex items-center font-bold hover:underline transition-all cursor-pointer ${
+                      theme === 'dark' ? 'text-gold-400 hover:text-gold-300' : 'text-maroon-700 hover:text-maroon-900'
+                    }`}
                     id="prefill-demo"
                   >
                     Auto-Fill Demo Number (+91 999999{roleMeta.demoSuf})
@@ -351,10 +370,10 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
           <form onSubmit={handleVerifyOtp} className="space-y-6" id="otp-entry-form">
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-sm font-semibold text-slate-705">
+                <label className={`block text-sm font-semibold ${theme === 'dark' ? 'text-zinc-300' : 'text-slate-705'}`}>
                   Enter 6-digit OTP
                 </label>
-                <div className="text-xs text-maroon-700 font-mono font-bold">
+                <div className={`text-xs font-mono font-bold ${theme === 'dark' ? 'text-gold-300' : 'text-maroon-700'}`}>
                   Sent to +91 {phoneNumber}
                 </div>
               </div>
@@ -371,16 +390,24 @@ export default function OtpModal({ isOpen, onClose, role, onLoginSuccess }: OtpM
                     ref={(el) => (otpInputsRef.current[index] = el as HTMLInputElement)}
                     onChange={(e) => handleOtpChange(e.target, index)}
                     onKeyDown={(e) => handleOtpKeyDown(e, index)}
-                    className="w-12 h-14 text-center text-xl font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-950 focus:border-maroon-700 focus:ring-1 focus:ring-maroon-700/30 outline-none transition-all font-mono"
+                    className={`w-12 h-14 text-center text-xl font-bold rounded-xl border focus:ring-1 outline-none transition-all font-mono ${
+                      theme === 'dark'
+                        ? 'border-zinc-700 bg-zinc-800 text-white focus:border-maroon-700 focus:ring-maroon-700/30'
+                        : 'border-slate-200 bg-slate-50 text-slate-950 focus:border-maroon-700 focus:ring-maroon-700/30'
+                    }`}
                   />
                 ))}
               </div>
 
               {/* Demo Assist Box */}
-              <div className="rounded-xl border border-gold-200 bg-gold-50/50 p-3 text-xs flex items-center gap-2 text-maroon-900 font-sans" id="otp-hint-alert">
-                <Key className="w-4 h-4 text-gold-600 flex-shrink-0" />
+              <div className={`rounded-xl border p-3 text-xs flex items-center gap-2 font-sans ${
+                theme === 'dark'
+                  ? 'border-zinc-700 bg-zinc-805/60 text-zinc-300'
+                  : 'border-gold-200 bg-gold-50/50 text-maroon-900'
+              }`} id="otp-hint-alert">
+                <Key className={`w-4 h-4 flex-shrink-0 ${theme === 'dark' ? 'text-gold-400' : 'text-gold-550'}`} />
                 <p className="leading-relaxed font-medium">
-                  Demo Passcode: Enter <strong className="font-extrabold text-maroon-950 tracking-wider font-mono"> {demoCode} </strong> or <span className="font-mono bg-gold-150/50 px-1 py-0.5 rounded font-bold">123456</span> to gain instant verification access.
+                  Demo Passcode: Enter <strong className={`font-extrabold tracking-wider font-mono ${theme === 'dark' ? 'text-white' : 'text-maroon-950'}`}> {demoCode} </strong> or <span className="font-mono bg-gold-150/40 px-1 py-0.5 rounded font-bold">123456</span> to gain instant verification access.
                 </p>
               </div>
             </div>

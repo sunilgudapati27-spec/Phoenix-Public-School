@@ -6,16 +6,18 @@
 import React, { useState } from 'react';
 import { 
   Users, Shield, Calendar, DollarSign, PlusCircle, Search, 
-  Trash2, Filter, LogOut, CheckCircle2, AlertCircle, FileText, Activity
+  Trash2, Filter, LogOut, CheckCircle2, AlertCircle, FileText, Activity, Sun, Moon
 } from 'lucide-react';
 import { UserProfile, Student } from '../types';
 
 interface AdminDashboardProps {
   user: UserProfile;
   onLogout: () => void;
+  theme?: 'light' | 'dark';
+  toggleTheme?: () => void;
 }
 
-export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) {
+export default function AdminDashboard({ user, onLogout, theme = 'light', toggleTheme }: AdminDashboardProps) {
   const [students, setStudents] = useState<Student[]>([
     { id: '1', name: 'Aarav Sharma', rollNo: 'PPS-2023-089', grade: 'Grade 10-A', parentPhone: '+917777777777', feeStatus: 'PAID', feeAmount: 1800, attendanceRate: 96 },
     { id: '2', name: 'Priya Sharma', rollNo: 'PPS-2025-014', grade: 'Grade 6-B', parentPhone: '+917777777777', feeStatus: 'PENDING', feeAmount: 2200, attendanceRate: 98 },
@@ -94,29 +96,58 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
   const totalInvoiced = students.reduce((acc, current) => acc + current.feeAmount, 0);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col" id="admin-dashboard-root">
+    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${
+      theme === 'dark' ? 'bg-[#0f0e13] text-zinc-100' : 'bg-slate-50 text-slate-900'
+    }`} id="admin-dashboard-root">
       {/* Upper Navigation Bar */}
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur-md sticky top-0 z-30 shadow-sm" id="admin-header">
+      <header className={`border-b sticky top-0 z-30 shadow-sm transition-colors duration-300 ${
+        theme === 'dark' ? 'border-zinc-800 bg-zinc-900/90 text-white' : 'border-slate-200 bg-white/90 backdrop-blur-md'
+      }`} id="admin-header">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-maroon-50 border border-maroon-150 shadow-inner">
-              <Shield className="w-6 h-6 text-maroon-700" />
+            <div className={`p-2.5 rounded-xl border shadow-inner ${
+              theme === 'dark' ? 'bg-zinc-800 border-zinc-700 text-maroon-400' : 'bg-maroon-50 border-maroon-150'
+            }`}>
+              <Shield className={`w-6 h-6 ${theme === 'dark' ? 'text-maroon-400' : 'text-maroon-700'}`} />
             </div>
             <div>
-              <span className="text-xs uppercase font-extrabold tracking-widest text-gold-600 font-mono">Institutional Admin Portal</span>
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">Phoenix Public School Suite</h1>
+              <span className={`text-xs uppercase font-extrabold tracking-widest font-mono ${theme === 'dark' ? 'text-gold-400' : 'text-gold-600'}`}>Institutional Admin Portal</span>
+              <h1 className={`text-xl font-bold tracking-tight ${theme === 'dark' ? 'text-zinc-100' : 'text-slate-900'}`}>Phoenix Public School Suite</h1>
             </div>
           </div>
 
           <div className="flex items-center gap-4 self-end sm:self-center">
             <div className="text-right hidden md:block">
-              <p className="text-sm font-bold text-slate-800">{user.name}</p>
+              <p className={`text-sm font-bold ${theme === 'dark' ? 'text-zinc-200' : 'text-slate-800'}`}>{user.name}</p>
               <p className="text-xs text-slate-500 font-mono">System Administrator</p>
             </div>
+
+            {toggleTheme && (
+              <button
+                onClick={toggleTheme}
+                className={`flex items-center justify-center p-2 rounded-xl border transition-all pointer-events-auto cursor-pointer shadow-sm ${
+                  theme === 'dark' 
+                    ? 'border-zinc-700 bg-zinc-800 text-gold-305 hover:bg-zinc-750' 
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                }`}
+                title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+                id="theme-toggle-dashboard-btn"
+              >
+                {theme === 'light' ? (
+                  <Moon className="w-4 h-4 text-maroon-700" />
+                ) : (
+                  <Sun className="w-4 h-4 text-gold-300 animate-pulse" />
+                )}
+              </button>
+            )}
             
             <button
               onClick={onLogout}
-              className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50/50 py-2 px-4 text-sm font-semibold hover:bg-red-50 text-red-600 hover:border-red-300 transition-all cursor-pointer shadow-sm"
+              className={`flex items-center gap-2 rounded-xl border py-2 px-4 text-sm font-semibold transition-all cursor-pointer shadow-sm ${
+                theme === 'dark'
+                  ? 'border-red-900/60 bg-red-950/20 text-red-400 hover:bg-red-950/40'
+                  : 'border-red-200 bg-red-50/50 text-red-600 hover:bg-red-50'
+              }`}
               id="admin-logout-btn"
             >
               <LogOut className="w-4 h-4 cursor-pointer" />
@@ -130,7 +161,9 @@ export default function AdminDashboard({ user, onLogout }: AdminDashboardProps) 
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8" id="admin-main">
         
         {/* Welcome Section */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative overflow-hidden shadow-sm" id="admin-hero">
+        <section className={`rounded-2xl border p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative overflow-hidden shadow-sm ${
+          theme === 'dark' ? 'bg-zinc-900 border-zinc-805' : 'bg-white border-slate-200'
+        }`} id="admin-hero">
           <div className="absolute top-0 right-0 h-40 w-40 rounded-full bg-gold-500/5 blur-3xl" />
           <div className="space-y-2 relative">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-mono mb-2">

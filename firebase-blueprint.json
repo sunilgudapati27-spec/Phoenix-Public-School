@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User account detail containing roles and PII",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique user identifier from Firebase Auth"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ADMIN", "TEACHER", "PARENT"],
+          "description": "System role deciding accessible dashboards"
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's verified mobile phone number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of account creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of account update"
+        }
+      },
+      "required": ["uid", "name", "role", "phone", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Unified users collection storing school roles and identifiers"
+    }
+  }
+}

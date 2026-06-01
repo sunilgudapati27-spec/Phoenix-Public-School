@@ -1,0 +1,6 @@
+{
+  "name": "Phoenix Public School ERP",
+  "description": "Institutional Management Suite with secure role-based phone OTP login and administrative, teacher, and parent panels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

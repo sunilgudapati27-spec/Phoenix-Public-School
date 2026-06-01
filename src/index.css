@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  /* Rich Maroon shades */
+  --color-maroon-50: #fbf3f4;
+  --color-maroon-100: #f7e6e8;
+  --color-maroon-250: #ebabcc;
+  --color-maroon-300: #dfaab3;
+  --color-maroon-400: #cc7888;
+  --color-maroon-500: #b54a5c;
+  --color-maroon-600: #9e2a3c;
+  --color-maroon-700: #801b2a;
+  --color-maroon-800: #691420;
+  --color-maroon-900: #540f19;
+  --color-maroon-950: #36060c;
+
+  /* Premium Gold shades */
+  --color-gold-50: #fefcf3;
+  --color-gold-100: #fcf6da;
+  --color-gold-150: #faefa6;
+  --color-gold-200: #f6e693;
+  --color-gold-250: #f1d871;
+  --color-gold-300: #ebd057;
+  --color-gold-400: #d6b236;
+  --color-gold-500: #c29d25;
+  --color-gold-550: #b08d1f;
+  --color-gold-600: #9e7d1b;
+  --color-gold-605: #927318;
+  --color-gold-650: #856916;
+  --color-gold-700: #735912;
+  --color-gold-800: #57430d;
+  --color-gold-900: #42320a;
+  --color-gold-950: #291e06;
+}
